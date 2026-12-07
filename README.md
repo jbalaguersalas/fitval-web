@@ -8,16 +8,23 @@ La web del gimnasio FitVal, hecha con React, TypeScript y Vite. Los socios ven l
 - CSS Modules para los estilos.
 - Vitest y Testing Library para los tests.
 
+**Web publicada:** https://fitval-jbalaguer.netlify.app (conectada con la API de Render: https://api-gimnasio-fitval.onrender.com/api/v1).
+
+La primera parte, solo con json-server, está en la etiqueta [`v1-json-server`](../../tree/v1-json-server).
+
 ## Cómo arrancarla
+
+Con la API de NestJS ([api-gimnasio-fitval](https://github.com/jbalaguersalas/api-gimnasio-fitval)) arrancada en el puerto 3000:
 
 ```bash
 npm install
-cp .env.example .env   # VITE_API_URL=http://localhost:3001
-npm run api            # json-server con db.json, en el puerto 3001 (en otra terminal)
+cp .env.example .env   # VITE_API_URL=http://localhost:3000/api/v1
 npm run dev            # la web, en http://localhost:5173
 ```
 
-Usuarios de prueba de `db.json`:
+Para trabajar sin la API, con json-server (como en la primera parte), pon `VITE_API_URL=http://localhost:3001` en el `.env`, arranca `npm run api` en otra terminal y vuelve a la versión `v1-json-server`, que es la que habla con json-server.
+
+Usuarios de prueba de `db.json` (solo json-server):
 
 | Correo | Contraseña | Rol |
 |---|---|---|
