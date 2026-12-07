@@ -32,7 +32,18 @@ export const api = createApi({
         return user;
       },
     }),
+
+    // POST /users. json-server guarda lo que le mandes: el rol lo ponemos nosotros
+    register: builder.mutation<User, { email: string; password: string }>({
+      query: (body) => ({ url: "/users", method: "POST", body: { ...body, role: "member" } }),
+    }),
   }),
 });
 
-export const { useGetClassesQuery, useGetClassQuery, useGetMeQuery, useLazyGetMeQuery } = api;
+export const {
+  useGetClassesQuery,
+  useGetClassQuery,
+  useGetMeQuery,
+  useLazyGetMeQuery,
+  useRegisterMutation,
+} = api;
