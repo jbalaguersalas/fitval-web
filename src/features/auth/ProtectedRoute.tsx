@@ -8,16 +8,13 @@ type ProtectedRouteProps = {
 
 // Solo deja pasar con sesión y, si se pide, con ese rol
 export function ProtectedRoute({ role }: ProtectedRouteProps) {
-  const { token, user, isLoading } = useCurrentUser();
+  const { user, isLoading } = useCurrentUser();
 
-  if (!token) {
-    return <Navigate to="/login" replace />;
-  }
   if (isLoading) {
     return <Loading text="Comprobando la sesión..." />;
   }
+  // Sin sesión, o con un token que /me no acepta (caducado o falso)
   if (!user) {
-    // Hay token pero /me no lo acepta (caducado o falso): a entrar otra vez
     return <Navigate to="/login" replace />;
   }
   if (role && user.role !== role) {

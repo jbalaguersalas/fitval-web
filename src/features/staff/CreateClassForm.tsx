@@ -7,7 +7,7 @@ import { getErrorMessage } from "../../app/apiError";
 import { TRAINERS } from "../../app/trainers";
 import styles from "./StaffPage.module.css";
 
-const classSchema = z.object({
+const newClassSchema = z.object({
   activity: z.string().trim().min(1, "Escribe la actividad"),
   room: z.string().trim().min(1, "Escribe la sala"),
   startsAt: z.string().min(1, "Elige el día y la hora"),
@@ -15,7 +15,7 @@ const classSchema = z.object({
   trainerId: z.number("Elige un monitor").int().min(1, "Elige un monitor"),
 });
 
-type ClassForm = z.infer<typeof classSchema>;
+type NewClassFormValues = z.infer<typeof newClassSchema>;
 
 export function CreateClassForm() {
   const {
@@ -23,21 +23,19 @@ export function CreateClassForm() {
     handleSubmit,
     reset,
     formState: { errors },
-  } = useForm<ClassForm>({ resolver: zodResolver(classSchema) });
+  } = useForm<NewClassFormValues>({ resolver: zodResolver(newClassSchema) });
   const [createClass, { isLoading }] = useCreateClassMutation();
   const [apiError, setApiError] = useState<string | null>(null);
 
-  async function onSubmit(data: ClassForm) {
+  async function onSubmit(values: NewClassFormValues) {
     setApiError(null);
     try {
-      // Solo se envía el trainerId: el nombre del monitor lo pone la API
       await createClass({
-        ...data,
-        // El input datetime-local da "2026-11-20T18:00" (hora de aquí, sin zona).
-        // toISOString() lo pasa a UTC con zona: "2026-11-20T17:00:00.000Z"
-        startsAt: new Date(data.startsAt).toISOString(),
+        ...values,
+        // El input da la hora local sin zona ("2026-11-20T18:00"); la API la quiere en UTC
+        startsAt: new Date(values.startsAt).toISOString(),
       }).unwrap();
-      reset(); // vacía el formulario
+      reset(); // vacía el formulario para la siguiente clase
     } catch (error) {
       setApiError(getErrorMessage(error));
     }
@@ -64,7 +62,7 @@ export function CreateClassForm() {
       {errors.startsAt && <p className="field-error">{errors.startsAt.message}</p>}
 
       <label htmlFor="spots">Plazas</label>
-      {/* valueAsNumber: el input da texto; así llega a Zod como número */}
+      {/* valueAsNumber: el input da texto y Zod espera un número */}
       <input id="spots" type="number" {...register("spots", { valueAsNumber: true })} />
       {errors.spots && <p className="field-error">{errors.spots.message}</p>}
 

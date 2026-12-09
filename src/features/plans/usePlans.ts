@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
 import type { Plan } from "../../app/types";
 
-// Pide los planes al montar el componente
+// Pide los planes una vez, al abrir la página
 export function usePlans() {
   const [plans, setPlans] = useState<Plan[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -15,16 +15,10 @@ export function usePlans() {
         }
         return response.json();
       })
-      .then((data: Plan[]) => {
-        setPlans(data);
-      })
-      .catch(() => {
-        setError("No se han podido cargar los planes.");
-      })
-      .finally(() => {
-        setLoading(false);
-      });
-  }, []); // [] = solo una vez, al abrir la página
+      .then((data: Plan[]) => setPlans(data))
+      .catch(() => setError("No se han podido cargar los planes."))
+      .finally(() => setIsLoading(false));
+  }, []);
 
-  return { plans, loading, error };
+  return { plans, isLoading, error };
 }

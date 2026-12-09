@@ -13,7 +13,7 @@ export const store = configureStore({
   },
 });
 
-// Después de cada acción, guarda SOLO el token. Al cerrar sesión, se borra
+// Guarda solo el token para no perder la sesión al recargar. Al salir, se borra
 store.subscribe(() => {
   const { token } = store.getState().auth;
   if (token) {

@@ -1,4 +1,4 @@
-// Saca un texto legible de un error de la API (se copia tal cual).
+// Convierte un error de la API en un texto para el usuario.
 // NestJS responde { message: "texto" } o { message: ["texto 1", "texto 2"] }
 export function getErrorMessage(error: unknown): string {
   if (typeof error === "object" && error !== null && "data" in error) {

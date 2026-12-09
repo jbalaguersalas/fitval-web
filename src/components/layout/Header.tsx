@@ -10,7 +10,7 @@ export function Header() {
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
 
-  function logout() {
+  function handleLogout() {
     dispatch(loggedOut());
     dispatch(api.util.resetApiState()); // olvida el usuario de /me
     navigate("/");
@@ -22,7 +22,7 @@ export function Header() {
         <Link to="/" className={styles.logo}>
           FitVal
         </Link>
-        {/* end: sin ella, "/" estaría activo en todas las páginas (todas empiezan por "/") */}
+        {/* end: si no, "/" saldría activo en todas las páginas */}
         <NavLink to="/" end>
           Planes
         </NavLink>
@@ -34,7 +34,7 @@ export function Header() {
             <span className={styles.user}>
               {user.email} · {user.role === "staff" ? "staff" : "socio"}
             </span>
-            <button type="button" className={styles.logout} onClick={logout}>
+            <button type="button" className={styles.logout} onClick={handleLogout}>
               Salir
             </button>
           </>

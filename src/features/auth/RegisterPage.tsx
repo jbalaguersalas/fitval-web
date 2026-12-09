@@ -6,29 +6,29 @@ import { Link } from "react-router";
 import { useRegisterMutation } from "../../app/api";
 import { getErrorMessage } from "../../app/apiError";
 
-// Las reglas del formulario: las mismas que pondrá el RegisterDto de tu API
+// Las mismas reglas que el RegisterDto de la API, para avisar antes de enviar
 const registerSchema = z.object({
   email: z.email("Escribe un correo válido"),
   password: z.string().min(8, "La contraseña debe tener al menos 8 caracteres"),
 });
 
-type RegisterForm = z.infer<typeof registerSchema>; // el tipo sale de las reglas
+type RegisterFormValues = z.infer<typeof registerSchema>;
 
 export function RegisterPage() {
   const {
     register,
     handleSubmit,
     formState: { errors },
-  } = useForm<RegisterForm>({ resolver: zodResolver(registerSchema) });
+  } = useForm<RegisterFormValues>({ resolver: zodResolver(registerSchema) });
   const [registerUser, { isLoading }] = useRegisterMutation();
   const [apiError, setApiError] = useState<string | null>(null);
   const [createdEmail, setCreatedEmail] = useState<string | null>(null);
 
   // Solo se llama si Zod da el visto bueno
-  async function onSubmit(data: RegisterForm) {
+  async function onSubmit(values: RegisterFormValues) {
     setApiError(null);
     try {
-      const user = await registerUser(data).unwrap(); // unwrap: si la API falla, lanza el error
+      const user = await registerUser(values).unwrap(); // unwrap: si la API falla, salta al catch
       setCreatedEmail(user.email);
     } catch (error) {
       setApiError(getErrorMessage(error));

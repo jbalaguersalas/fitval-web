@@ -10,7 +10,7 @@ type ClassCardProps = {
 
 export function ClassCard({ gymClass }: ClassCardProps) {
   return (
-    // Toda la tarjeta es un enlace a /classes/:id
+    // Toda la tarjeta es un enlace, para que sea fácil pulsarla
     <Link to={`/classes/${gymClass.id}`} className={styles.card}>
       <span className={styles.when}>{formatDate(gymClass.startsAt)}</span>
       <div className={styles.info}>

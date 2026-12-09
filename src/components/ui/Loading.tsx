@@ -4,19 +4,19 @@ type LoadingProps = {
   text: string;
 };
 
-// "Cargando...". Si pasan 5 segundos, avisa de que el servidor se está despertando
+// Render duerme la API gratuita: si tarda más de 5 segundos, explica por qué
 export function Loading({ text }: LoadingProps) {
-  const [slow, setSlow] = useState(false);
+  const [isSlow, setIsSlow] = useState(false);
 
   useEffect(() => {
-    const timer = setTimeout(() => setSlow(true), 5000);
+    const timer = setTimeout(() => setIsSlow(true), 5000);
     return () => clearTimeout(timer);
   }, []);
 
   return (
     <p className="loading">
       {text}
-      {slow && " El servidor se está despertando: puede tardar hasta un minuto."}
+      {isSlow && " El servidor se está despertando: puede tardar hasta un minuto."}
     </p>
   );
 }
