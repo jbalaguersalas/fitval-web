@@ -5,14 +5,14 @@ import { ClassCard } from "./ClassCard";
 import styles from "./ClassesPage.module.css";
 
 export function ClassesPage() {
-  // Como useState, pero guardado en la URL
+  // La búsqueda va en la URL: así se puede compartir o recargar
   const [searchParams, setSearchParams] = useSearchParams();
-  const activity = searchParams.get("activity") ?? ""; // null si no está → ""
+  const activity = searchParams.get("activity") ?? "";
 
   const { data: classes = [], isLoading, isError } = useGetClassesQuery(activity);
 
-  function changeActivity(text: string) {
-    // Si hay texto: ?activity=texto. Si no: sin parámetros
+  function updateSearch(text: string) {
+    // Con el buscador vacío, la URL queda limpia (sin ?activity=)
     setSearchParams(text ? { activity: text } : {});
   }
 
@@ -27,7 +27,7 @@ export function ClassesPage() {
             type="search"
             placeholder="yoga, spinning..."
             value={activity}
-            onChange={(event) => changeActivity(event.target.value)}
+            onChange={(event) => updateSearch(event.target.value)}
           />
         </div>
       </div>

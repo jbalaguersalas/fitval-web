@@ -10,7 +10,7 @@ export function LoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
-  const [loading, setLoading] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
   const [getMe] = useLazyGetMeQuery();
@@ -19,23 +19,24 @@ export function LoginPage() {
     event.preventDefault();
     setError(null);
 
-    // Sin datos, ni llamamos a la API
+    // Si falta algo, no hace falta preguntar a la API
     if (!email.trim() || !password) {
       setError("Escribe el correo y la contraseña.");
       return;
     }
 
-    setLoading(true);
+    setIsSubmitting(true);
     try {
       const token = await login(email.trim(), password);
       dispatch(loggedIn(token));
-      // El login solo da el token: quién soy (y mi rol) lo dice /me
+      // El login solo da el token: el rol lo dice /me
       const user = await getMe(token).unwrap();
       navigate(user.role === "staff" ? "/staff" : "/classes");
-    } catch (err) {
-      setError(err instanceof Error ? err.message : getErrorMessage(err));
+    } catch (error) {
+      // login() lanza un Error con su texto; getMe, un error de la API
+      setError(error instanceof Error ? error.message : getErrorMessage(error));
     } finally {
-      setLoading(false);
+      setIsSubmitting(false);
     }
   }
 
@@ -63,8 +64,8 @@ export function LoginPage() {
         value={password}
         onChange={(event) => setPassword(event.target.value)}
       />
-      <button type="submit" disabled={loading}>
-        {loading ? "Entrando..." : "Entrar"}
+      <button type="submit" disabled={isSubmitting}>
+        {isSubmitting ? "Entrando..." : "Entrar"}
       </button>
       <p>
         ¿No tienes cuenta? <Link to="/register">Regístrate</Link>

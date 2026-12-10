@@ -9,16 +9,15 @@ import styles from "./StaffPage.module.css";
 
 export function StaffPage() {
   const { data: classes = [], isLoading } = useGetClassesQuery(""); // "" = todas
-  // Una mutation devuelve [la función que la lanza, su estado]
   const [deleteClass] = useDeleteClassMutation();
   const [deleteError, setDeleteError] = useState<string | null>(null);
 
-  async function remove(gymClass: GymClass) {
+  async function handleDelete(gymClass: GymClass) {
     setDeleteError(null);
     try {
       await deleteClass(gymClass.id).unwrap();
     } catch (error) {
-      // Con tu API: 409 si la clase tiene reservas
+      // Por ejemplo, 409 si la clase tiene reservas
       setDeleteError(`«${gymClass.activity}»: ${getErrorMessage(error)}`);
     }
   }
@@ -58,7 +57,7 @@ export function StaffPage() {
                       <button
                         type="button"
                         className={styles.delete}
-                        onClick={() => remove(gymClass)}
+                        onClick={() => handleDelete(gymClass)}
                       >
                         Borrar
                       </button>

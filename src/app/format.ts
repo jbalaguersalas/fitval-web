@@ -1,4 +1,4 @@
-// Formatos en español (se copian tal cual)
+// Formatos en español
 
 // 29.9 → "29,90 €"
 export function formatPrice(price: number): string {

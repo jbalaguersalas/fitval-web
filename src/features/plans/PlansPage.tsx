@@ -3,16 +3,16 @@ import { PlanCard } from "./PlanCard";
 import { usePlans } from "./usePlans";
 
 export function PlansPage() {
-  const { plans, loading, error } = usePlans();
+  const { plans, isLoading, error } = usePlans();
 
-  if (loading) {
+  if (isLoading) {
     return <Loading text="Cargando planes..." />;
   }
   if (error) {
     return <p className="error">{error}</p>;
   }
 
-  // Del más barato al más caro. [...plans] hace una copia: el estado no se toca
+  // Del más barato al más caro. Se ordena una copia para no tocar el estado
   const sortedPlans = [...plans].sort((a, b) => a.monthlyPrice - b.monthlyPrice);
 
   return (
